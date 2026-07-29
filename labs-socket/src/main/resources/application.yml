@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: labs-socket
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: labs-socket-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+    properties:
+      schema.registry.url: ${SCHEMA_REGISTRY_URL:http://localhost:8081}
+
+server:
+  port: 8081
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+
+kafka:
+  topic:
+    lab-events: lab-events
+    lab-events-v2: lab-events.v2

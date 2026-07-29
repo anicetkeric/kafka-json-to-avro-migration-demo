@@ -1,0 +1,39 @@
+{
+  "type": "record",
+  "name": "LabEvent",
+  "namespace": "com.labs.events",
+  "doc": "Avro schema for LabEvent — Phase 2 migration target of lab-events JSON topic.",
+  "fields": [
+    {
+      "name": "eventId",
+      "type": "string",
+      "doc": "Unique event identifier (UUID)."
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "doc": "Event type (e.g. ORDER_CREATED, PAYMENT_PROCESSED)."
+    },
+    {
+      "name": "payload",
+      "type": "string",
+      "doc": "JSON-encoded event payload."
+    },
+    {
+      "name": "timestamp",
+      "type": "long",
+      "doc": "Event time as epoch milliseconds. Convert with Instant.ofEpochMilli()."
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "doc": "Originating service name."
+    },
+    {
+      "name": "couponCode",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Optional coupon code. Null when not applicable."
+    }
+  ]
+}

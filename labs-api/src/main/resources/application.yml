@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: labs-api
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      # Overridden programmatically in KafkaProducerConfig per producer type
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+    properties:
+      # Passed to KafkaAvroSerializer via KafkaProducerConfig — not used by JsonSerializer
+      schema.registry.url: ${SCHEMA_REGISTRY_URL:http://localhost:8081}
+
+server:
+  port: 8080
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics
+  endpoint:
+    health:
+      show-details: always
+
+kafka:
+  topic:
+    lab-events: lab-events
+    lab-events-v2: lab-events.v2
+
+# Phase 2 feature flag — false keeps legacy JSON-only path active
+feature:
+  avro-enabled: ${FEATURE_AVRO_ENABLED:false}
